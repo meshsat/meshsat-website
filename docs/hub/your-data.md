@@ -10,6 +10,27 @@ Devices and bridges, message history, positions, routing rules, escalation chain
 credentials and an audit log. All of it separated per account: devices, messages, positions,
 credentials and audit entries are never shared with another account.
 
+## Where the hosted Hub keeps it
+
+The hosted Hub at hub.meshsat.net runs on our own hardware in Norway. Database backups are stored
+in the Netherlands. Traffic reaches it through edge servers in Norway, Switzerland and the United
+States, so your connection may pass through the United States although your data is not stored
+there. We use no hyperscale cloud provider for the Hub. The
+[privacy policy](https://meshsat.net/privacy) is the binding text, with who else processes what.
+
+The Hub has no setting that limits sign-in by country or region. If your rules need the data, or
+access to it, to stay inside one jurisdiction under your own control,
+[host the Hub yourself](/hub/self-hosting): then everything stays on your infrastructure.
+
+## How long it is kept
+
+The Hub has no period after which message history and positions are deleted: they stay until
+the account is closed. The audit log is kept for 90 days unless an owner sets another period
+under **Settings > Audit retention**.
+
+A bridge's own cleanup, 30 days by default (`MESHSAT_RETENTION_DAYS`), is about the database on
+the bridge, not about the Hub.
+
 ## Exporting it
 
 `GET /api/tenant/export` returns a ZIP with one JSON file per table. Owner only.

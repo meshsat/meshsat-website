@@ -29,6 +29,24 @@ produce answers that belong to the other caller's question.
 The bridge polls signal strength and reports it as bars alongside the raw value, so a degrading
 link is visible before it fails rather than after.
 
+## Where an SMS is kept, and how it is protected
+
+On the air an SMS is carried by your mobile operator and is not end-to-end encrypted: the
+operator can read it, as with any SMS. The bridge can encrypt the content itself with AES-256-GCM
+before it goes out, set per channel and per contact as a [transform](/guide/features/transforms)
+with a key from the [keystore](/guide/features/security). That only helps when the other end is a
+MeshSat device holding the same key; a text to an ordinary phone has to stay readable.
+
+On the bridge, every text sent or received is stored in its own SQLite database with the phone
+number, the text and the time. The words are stored readable, also for a message that went over
+the air encrypted, so the SMS view can show them. The database file itself is not encrypted:
+whoever has the kit's storage has the texts. Rows older than `MESHSAT_RETENTION_DAYS`, 30 by
+default, are deleted daily; see [Database](/reference/database#retention).
+
+A received text is deleted from the modem and its SIM once the bridge has read it. What your
+operator keeps is in your contract with them. A bridge that is not connected to a Hub sends a text
+to nobody but your operator.
+
 ## SIM and cost
 
 Your own SIM, your own bill. The Hub does not resell SMS. If you use Twilio for outbound SMS from

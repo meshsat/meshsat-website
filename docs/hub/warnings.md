@@ -69,6 +69,10 @@ answers which kits matched; with satellite on it spends like a real warning woul
 `GET /api/warnings` lists what matched, on the Hub and on a kit. A self-hosted Hub needs
 `HUB_WARNINGS_ENABLED=true`.
 
+The Hub keeps a warning from a feed until 30 days after the feed last carried it, and the record
+that it was sent to a kit for 24 hours, which is what stops a second send. There is no setting
+for either.
+
 Not in this version: a geocode-to-geometry table (a DWD cell matches a kit only by the geocode
 you name), more feeds, and a repeat on the mesh while a warning is in force.
 

@@ -96,6 +96,34 @@ the phone keeps relaying with the screen off.
 | Deployment to a real end user | Never |
 | Use in an actual emergency | Never |
 
+## What the app keeps on the phone
+
+Everything below is in the app's own private storage on the phone. Nothing of it is in an Android
+backup or a phone-to-phone transfer: the app switches both off, so a new phone starts empty.
+
+| What | Where and for how long |
+|---|---|
+| Messages, with voice notes and photos | The app's database. Kept until you remove the app or clear its data in Android's settings; attachments are capped at 16 MB, oldest out first |
+| Positions of nodes | The app's database, kept the same way |
+| Contact cards | The app's database, until you choose Forget on a card |
+| Emergency contacts for SOS | The app's settings, up to ten names and numbers |
+| Keys and passwords: encryption keys, the Hub password, the Hub client key, field-kit tokens | Encrypted settings, with the master key in the Android Keystore (the phone's secure hardware where it has it) |
+| Signal history | 24 hours |
+| Public warnings | 30 days |
+| Crash and health readings | A small local log: 50 crashes, a day of health and memory samples, 1000 events. Setup > Diagnostics > Crash reports > Enable local telemetry switches it off |
+| Map tiles you have looked at, and offline maps you import | Kept for offline use. Delete an offline map under Setup > Maps > Offline maps |
+
+Three things to know before you rely on it:
+
+- The message database is not encrypted by the app. It is protected by Android's own storage
+  encryption and your screen lock, like any app's private data.
+- Messages and positions are not deleted after a period, and the app has no button to clear or
+  export them. To remove them, clear the app's data in Android's settings or uninstall it.
+- The crash log leaves the phone only if you send it: the support mail in
+  [Set up](/android/setup#when-something-does-not-work) can attach it, and you see the file first.
+
+What the app sends to others, and to whom, is in the [privacy policy](https://meshsat.net/privacy).
+
 ## Hardware
 
 | Kind | Device | Connection | State |

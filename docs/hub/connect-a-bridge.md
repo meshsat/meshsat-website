@@ -73,6 +73,23 @@ connecting and shows offline.
 - A certificate signed by a different Hub, or one that has expired, is refused at the broker
   before MQTT starts. That looks like a TLS error in the bridge log, not an authentication error.
 
+## What a bridge reports about itself
+
+While it is connected, a bridge sends the Hub a health report every 30 seconds
+(`MESHSAT_HUB_HEALTH_INTERVAL`). It holds:
+
+- how long the bridge has been up, and its processor, memory and disk use in percent;
+- for each interface: its name and status, its health score, signal in bars and dBm, the mobile
+  operator's name where there is one, how many nodes it has seen and how many messages went out
+  and came in;
+- what the jamming watch sees on each band;
+- how much is waiting: the satellite burst queue with its next window, and the queue of things to
+  send to the Hub after an outage;
+- how many Reticulum routes and links it holds.
+
+It holds no message text and no position. On the bridge itself, `GET /health` says whether the service and its database are up, and
+`GET /api/devices/health` and `GET /api/interfaces/health` give the state of each radio.
+
 ## When the internet is not there
 
 A bridge that cannot reach the Hub over the network can fall back to a satellite or SMS bearer
