@@ -14,10 +14,12 @@ credentials and audit entries are never shared with another account.
 
 The hosted Hub at hub.meshsat.net runs on servers we rent from Terrahost in Norway. Database
 backups are encrypted on those servers before they leave them, stored with Hetzner in Germany,
-who cannot read them, and kept for 14 days. Traffic reaches it through edge servers in Norway, Switzerland and the United
-States, so your connection may pass through the United States although your data is not stored
-there. We use no hyperscale cloud provider for the Hub. The
-[privacy policy](https://meshsat.net/privacy) is the binding text, with who else processes what.
+who cannot read them, and kept for 14 days. Connections to the Hub and its sign-in pass through
+edge servers we rent from Gigahost in Norway and iFog in Switzerland, which decrypt a connection
+and encrypt it again on its way to the Hub and store nothing. A kit's own link to the Hub passes
+whichever edge it reaches still encrypted and is only opened in Norway. The Hub's website and
+sign-in are not served from the United States. We use no hyperscale cloud provider for the Hub.
+The [privacy policy](https://meshsat.net/privacy) is the binding text, with who else processes what.
 
 The Hub has no setting that limits sign-in by country or region. If your rules need the data, or
 access to it, to stay inside one jurisdiction under your own control,

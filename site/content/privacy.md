@@ -66,13 +66,14 @@ Only where the work requires it:
 - **Satellite and messaging carriers**, for traffic you route through them: Ground Control and Cloudloop for Iridium, Rock7 and RockBLOCK, Globalstar, Twilio for SMS. These are your accounts. What passes through them is subject to their terms as well as ours.
 - **Terrahost**, in Norway, who host the servers the Hub runs on.
 - **Hetzner**, in Germany, who store our encrypted backups and cannot read them.
+- **Gigahost**, in Norway, and **iFog**, in Switzerland, who host the edge servers that connections to the Hub pass through.
 - **Nobody else.** We do not sell your data, we do not share it for advertising, and there is no third-party analytics or tracking in the Hub.
 
 If we are legally compelled to hand something over, we will tell you unless we are prohibited from doing so.
 
 ## Where it lives
 
-The Hub runs on servers we rent from Terrahost in Norway. Database backups are encrypted on those servers before they leave them and are stored with Hetzner in Germany, who cannot read them. Traffic reaches the service through edge servers in Norway, Switzerland and the United States, so depending on where you connect from, your connection may transit the US even though your data is not stored there.
+The Hub runs on servers we rent from Terrahost in Norway. Database backups are encrypted on those servers before they leave them and are stored with Hetzner in Germany, who cannot read them. Connections to the Hub and its sign-in reach those servers through edge servers we rent from Gigahost in Norway and iFog in Switzerland. An edge server decrypts a connection and encrypts it again on its way to the Hub; nothing is stored there. The link between a kit and the Hub is different: it passes whichever edge server it reaches still encrypted, the one in the United States included, and is only opened in Norway. The Hub's website and its sign-in are not served from the United States. The public website meshsat.net is also served from an edge server in the United States.
 
 We do not use hyperscale cloud providers for the Hub.
 
