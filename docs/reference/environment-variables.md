@@ -21,6 +21,9 @@ See the [Configuration guide](/guide/configuration) for the settings most people
 | `MESHSAT_DB_PATH` | `/cubeos/data/meshsat.db` | SQLite database path. The standalone compose file sets this to `/data/meshsat.db` |
 | `MESHSAT_RETENTION_DAYS` | `30` | Days of message and telemetry history to keep |
 | `MESHSAT_WEB_DIR` | `""` | Override the embedded SPA path. Development only |
+| `MESHSAT_API_TOKEN` | `""` | A token every request under `/api` must carry (`Authorization: Bearer`): use a long random string. Empty: the API is open to whoever reaches the port. See [API authentication](/api/#authentication) |
+| `MESHSAT_API_TOKEN_REQUIRED` | `false` | With no token set, keep the API closed to the network instead of open, and refuse clearing the token |
+| `MESHSAT_API_TRUST_LOOPBACK` | `true` | Requests from the kit itself need no token. Set `false` on a machine other people have accounts on |
 
 ## Serial ports
 
