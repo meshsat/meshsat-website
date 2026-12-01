@@ -12,8 +12,9 @@ credentials and audit entries are never shared with another account.
 
 ## Where the hosted Hub keeps it
 
-The hosted Hub at hub.meshsat.net runs on our own hardware in Norway. Database backups are stored
-in the Netherlands. Traffic reaches it through edge servers in Norway, Switzerland and the United
+The hosted Hub at hub.meshsat.net runs on servers we rent from Terrahost in Norway. Database
+backups are encrypted on those servers before they leave them, stored with Hetzner in Germany,
+who cannot read them, and kept for 14 days. Traffic reaches it through edge servers in Norway, Switzerland and the United
 States, so your connection may pass through the United States although your data is not stored
 there. We use no hyperscale cloud provider for the Hub. The
 [privacy policy](https://meshsat.net/privacy) is the binding text, with who else processes what.

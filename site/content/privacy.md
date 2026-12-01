@@ -3,7 +3,7 @@ title: "Privacy Policy"
 description: "What MeshSat collects, why, who else sees it, and how to get it back or delete it."
 ---
 
-**Last updated: 22 November 2026**
+**Last updated: 1 December 2026**
 
 Four products, two very different answers. The Bridge and phone apps run on your hardware; the services they contact depend on your configuration. The Hub is a service we operate, so this policy is mostly about the Hub.
 
@@ -46,7 +46,7 @@ Installing from Google Play or the App Store tells Google or Apple that you did,
 
 **Your fleet.** The devices and bridges you register, their identifiers, configuration and status.
 
-**Your traffic.** Positions, telemetry, message content and message metadata, for as long as your retention setting keeps it. Message content is content: if you send coordinates, a name or a casualty report through the Hub, we hold it. Where you have configured end-to-end encryption, we hold ciphertext we cannot read.
+**Your traffic.** Positions, telemetry, message content and message metadata, until you close the account. Message content is content: if you send coordinates, a name or a casualty report through the Hub, we hold it. Where you have configured end-to-end encryption, we hold ciphertext we cannot read.
 
 **Evidence.** A tamper-evident audit log of security-relevant actions, kept for 90 days by default.
 
@@ -64,13 +64,15 @@ Only where the work requires it:
 
 - **Stripe**, for subscription payments. They process the card and tell us that a payment happened, which account it was for, the billing country on the card, and when a subscription renews, fails or ends.
 - **Satellite and messaging carriers**, for traffic you route through them: Ground Control and Cloudloop for Iridium, Rock7 and RockBLOCK, Globalstar, Twilio for SMS. These are your accounts. What passes through them is subject to their terms as well as ours.
+- **Terrahost**, in Norway, who host the servers the Hub runs on.
+- **Hetzner**, in Germany, who store our encrypted backups and cannot read them.
 - **Nobody else.** We do not sell your data, we do not share it for advertising, and there is no third-party analytics or tracking in the Hub.
 
 If we are legally compelled to hand something over, we will tell you unless we are prohibited from doing so.
 
 ## Where it lives
 
-The Hub runs on our own hardware in Norway. Database backups are stored in the Netherlands. Traffic reaches the service through edge servers in Norway, Switzerland and the United States, so depending on where you connect from, your connection may transit the US even though your data is not stored there.
+The Hub runs on servers we rent from Terrahost in Norway. Database backups are encrypted on those servers before they leave them and are stored with Hetzner in Germany, who cannot read them. Traffic reaches the service through edge servers in Norway, Switzerland and the United States, so depending on where you connect from, your connection may transit the US even though your data is not stored there.
 
 We do not use hyperscale cloud providers for the Hub.
 
@@ -78,10 +80,11 @@ We do not use hyperscale cloud providers for the Hub.
 
 | What | How long |
 |---|---|
-| Messages, positions, telemetry | your configured retention period |
-| Audit log | 90 days by default |
+| Messages, positions, telemetry | until you close the account; the Hub has no shorter period and no setting for one |
+| Audit log | 90 days by default; an account owner can set another period |
 | Account and fleet records | until you close the account |
 | Closed accounts | 30 days, then destroyed |
+| Database backups | 14 days |
 
 Closing your account marks it for deletion and starts a 30-day window. That window exists so an accidental deletion is recoverable. After it, the data is purged and we cannot restore it.
 
@@ -98,7 +101,7 @@ For anything else, write to [hello@meshsat.net](mailto:hello@meshsat.net). If yo
 
 ## Security
 
-Access is authenticated and role-based, and every tenant's data is separated at the query layer. Traffic is encrypted in transit. Provider credentials are encrypted at rest. The audit log is hash-chained so tampering is detectable. Backups are taken daily.
+Access is authenticated and role-based, and every tenant's data is separated at the query layer. Traffic is encrypted in transit. Provider credentials and the Hub's own keys are encrypted at rest in the database. The audit log is hash-chained so tampering is detectable. Backups are taken daily and encrypted before they leave the servers. Where you use end-to-end encryption, we hold only ciphertext.
 
 We will tell you without undue delay if a breach affects your data.
 
