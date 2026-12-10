@@ -3,7 +3,7 @@ title: "Privacy Policy"
 description: "What MeshSat collects, why, who else sees it, and how to get it back or delete it."
 ---
 
-**Last updated: 6 December 2026**
+**Last updated: 11 December 2026**
 
 Four products, two very different answers. The Bridge and phone apps run on your hardware; the services they contact depend on your configuration. The Hub is a service we operate, so this policy is mostly about the Hub.
 
@@ -77,7 +77,7 @@ If we are legally compelled to hand something over, we will tell you unless we a
 
 ## Where it lives
 
-The Hub runs on servers we rent from Terrahost in Norway. Database backups are encrypted on those servers before they leave them and are stored with Hetzner in Germany, who cannot read them. Connections to the Hub and its sign-in reach those servers through edge servers we rent from Gigahost in Norway and iFog in Switzerland. An edge server decrypts a connection and encrypts it again on its way to the Hub; nothing is stored there. The link between a kit and the Hub is different: it passes whichever edge server it reaches still encrypted, the one in the United States included, and is only opened in Norway. The Hub's website and its sign-in are not served from the United States. The public websites meshsat.net, docs.meshsat.net and get.meshsat.net are also served from an edge server in the United States, which decrypts those connections like the others; they have no account, no sign-in and no form, and that server keeps only the request records any web server keeps. So, today, is the status page status.meshsat.net, including the e-mail address you give it when you subscribe to its notices.
+The Hub runs on servers we rent from Terrahost in Norway. Database backups are encrypted on those servers before they leave them and are stored with Hetzner in Germany, who cannot read them. Connections to the Hub and its sign-in reach those servers through edge servers we rent from Gigahost in Norway and iFog in Switzerland. An edge server decrypts a connection and encrypts it again on its way to the Hub; nothing is stored there. The link between a kit and the Hub is different: it passes whichever edge server it reaches still encrypted, the one in the United States included, and is only opened in Norway. The Hub's website and its sign-in are not served from the United States. The public websites meshsat.net, docs.meshsat.net and get.meshsat.net are also served from an edge server in the United States, which decrypts those connections like the others; they have no account, no sign-in and no form, and that server keeps only the request records any web server keeps. The status page status.meshsat.net, where you can give an e-mail address to subscribe to its notices, is served from the edge servers in Norway and Switzerland only.
 
 We do not use hyperscale cloud providers for the Hub.
 
