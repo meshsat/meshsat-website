@@ -20,7 +20,25 @@ are the usual culprit, and a surprising number of them are charge-only with no d
 different cable before anything else.
 
 If the device appears in `lsusb` but not as a `tty`, the kernel has no driver bound for it. On a
-minimal host install the CH340, CP210x and FTDI modules may not be present.
+minimal host install the CH340, CP210x and FTDI modules may not be present. Load the one your
+radio needs (`cp210x`, `ch341` or `ftdi_sio`) and look again:
+
+```bash
+sudo modprobe cp210x
+ls /dev/ttyUSB*
+```
+
+If `modprobe` says the module is not found, the kernel's extra modules are not installed. On
+Ubuntu 24.04 the CP210x driver is in that package; install it and load the module again:
+
+```bash
+sudo apt install linux-modules-extra-$(uname -r)
+```
+
+If the port appears and is gone a second later, check `sudo dmesg` for `brltty`. BRLTTY, the
+braille display service that Ubuntu desktops install, takes some CP210x devices (`10c4:ea60`)
+for a braille display. On a machine with no braille display, `sudo apt remove brltty` releases
+the port. Restart the Bridge once the port is there.
 
 ## Meshtastic connects but shows 0 nodes
 
