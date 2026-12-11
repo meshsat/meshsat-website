@@ -53,6 +53,14 @@ on it and yours appear on nobody else's.
 It is part of every plan, including free. The first time you enable it the server takes a minute
 or so to come up. After that it stays.
 
+It runs where the hosted Hub runs, on servers we rent from Terrahost in Norway, with its database
+in a database cluster of its own, apart from the Hub's: your server's login reaches your database
+and no other. That database is backed up daily the same way as the Hub's, encrypted before it
+leaves those servers and kept for 14 days with Hetzner in Germany. There is no shorter period for
+markers: what is on your TAK server stays until the account is closed, and the server and its
+database are destroyed with the rest of the account's data 30 days after that (see
+[Your data](/hub/your-data#closing-the-account)).
+
 Your kits and the MeshSat apps reach it through the Hub, over the connection they already have:
 the Hub passes on what they send and brings back what the server sends, as described
 [above](#what-goes-to-tak-and-what-comes-back).
