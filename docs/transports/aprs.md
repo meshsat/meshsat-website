@@ -24,6 +24,17 @@ detail.
 Positions and telemetry outbound. It is a reporting bearer rather than a conversational one: use
 it to make a track visible to the wider APRS network, not as a message path you depend on.
 
+## It is public
+
+What goes out on APRS is meant to be seen. Every packet can be heard by any receiver in range,
+stations that hear it pass it on to APRS-IS, and public websites archive and show it, under
+their operators' own terms and for as long as they choose. MeshSat has no part in those servers.
+
+It is not encrypted either. The Bridge can encrypt what it sends on a link, but amateur radio
+rules commonly prohibit hiding a transmission's content, and on a frequency inside an amateur
+allocation (the European 144.800 MHz is one) the Bridge logs a warning to check that your
+licence permits it. Do not send on APRS what you need to keep private.
+
 ## Rate
 
 APRS-IS expects conservative reporting intervals and the bridge defaults accordingly. Sending
