@@ -60,7 +60,8 @@ Do not infer that another board with a similar radio chip has also been tested.
 
 The [V1 field-kit build guide](https://github.com/meshsat/meshsat-fieldkit/blob/main/v1/BUILD.md)
 covers the two built kits: Raspberry Pi 5, mesh, satellite, cellular and VHF packet radio,
-with parts lists, wiring, power and enclosure work. Follow its current parts list rather than
+with parts lists, wiring, power and enclosure work. Those two kits, tesseract and parallax, are
+our own test hardware and are not for sale: a V1 kit is one you build from this guide. Follow its current parts list rather than
 assembling a kit from a summary on this page.
 
 **V2 is an unbuilt design for a Peli 1450 case.** The repository contains design files and

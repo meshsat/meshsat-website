@@ -26,7 +26,7 @@ in an emergency. Each product page separates tested capabilities from unfinished
 
 ## The names
 
-- **Bridge**: the gateway software, one Go binary with its own dashboard, on a Raspberry Pi or any Linux host. A **kit** or **field kit** is a Bridge in a case with its radios; the two V1 kits are the reference hardware.
+- **Bridge**: the gateway software, one Go binary with its own dashboard, on a Raspberry Pi or any Linux host. A **kit** or **field kit** is a Bridge in a case with its radios; the two V1 kits, tesseract and parallax, are our own reference hardware and are not for sale; anyone can build one from the [V1 build guide](/guide/hardware#reference-kits).
 - **Node**: a pocket box with a Meshtastic LoRa radio and a RockBLOCK Iridium modem that a phone reaches over Bluetooth. **MeshSat Compact v2 (MSC-2)** is the node as a product; **MSC-3** is a concept series for integrators, planned and not built.
 - **Hub**: the control room for every kit, phone and node, on your own server or on hub.meshsat.net. The kits never need it to pass a message.
 - **The apps**: MeshSat Android, MeshSat iOS and MeshSat Linux turn a phone into a gateway; the Linux package also carries the Bridge.
