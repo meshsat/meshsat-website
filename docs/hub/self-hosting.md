@@ -66,7 +66,10 @@ between them was retired in September 2026; the Kubernetes tree is what replaced
 
 You need a Linux host with Docker Engine 24 or newer and Compose v2, a public address, a
 hostname that resolves to it, and ports 80 and 443 free. One vCPU and 512 MB of memory is
-enough for a fleet of dozens.
+enough for a fleet of dozens. Neither the Hub nor its broker caps how many devices are connected at once
+(the bundled Mosquitto sets no connection maximum, and neither does NATS on Kubernetes): the
+server's memory, CPU and open-file limit do. The Hub's Reticulum listener, if you turn it on,
+takes up to 512 connections at a time.
 
 ```bash
 git clone https://github.com/meshsat/meshsat-hub.git
