@@ -105,6 +105,7 @@ backup or a phone-to-phone transfer: the app switches both off, so a new phone s
 |---|---|
 | Messages, with voice notes and photos | The app's database. Kept until you remove the app or clear its data in Android's settings; attachments are capped at 16 MB, oldest out first |
 | Positions of nodes | The app's database, kept the same way |
+| Messages waiting to go out by satellite, SMS or the mesh, and what happened to each | The app's database, kept the same way; Setup > Advanced > Message queue shows the latest 200 |
 | Contact cards | The app's database, until you choose Forget on a card |
 | Emergency contacts for SOS | The app's settings, up to ten names and numbers |
 | Keys and passwords: encryption keys, the Hub password, the Hub client key, field-kit tokens | Encrypted settings, with the master key in the Android Keystore (the phone's secure hardware where it has it) |
