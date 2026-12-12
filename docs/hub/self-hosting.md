@@ -52,6 +52,14 @@ with continuous archiving and a daily backup, signed and scanned images, and a n
 check against the live service. It is the same code, so a team can start there and move to its
 own server later.
 
+## With no internet
+
+A Hub needs the internet for its satellite and SMS traffic, wherever it runs: messages from the field
+reach it through the satellite provider's webhook, SMS through Twilio's, and the one-server setup
+below takes its certificates from Let's Encrypt. There is no documented local-only Hub. What runs
+with no internet is the [Bridge](/guide/): it talks to the radios and the satellite modem
+directly, and it has an [air-gapped install](/guide/installation#air-gapped-install).
+
 ## Pick a shape
 
 | Shape | Database | Broker | When |
@@ -143,6 +151,13 @@ Every setting is an environment variable with the `HUB_` prefix, or the same key
 Anything a tenant owns (provider accounts, notification targets, TAK servers, the offline
 timeout) is set in the web UI, not in the environment, so the same binary serves one tenant or
 many.
+
+## Help
+
+A fault in the Hub goes to an issue on
+[github.com/meshsat/meshsat-hub](https://github.com/meshsat/meshsat-hub/issues); a question to the
+Matrix room `#meshsat:matrix.nuclearlighters.net` (public, unencrypted) or
+[hello@meshsat.net](mailto:hello@meshsat.net), as on the [start page](/start#help-and-contributing).
 
 ## Where the hosted service keeps its notes
 
