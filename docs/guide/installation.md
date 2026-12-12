@@ -108,7 +108,7 @@ your kit, **Show setup QR**, or issue a new login and certificate there
 ([Connect a bridge](/hub/connect-a-bridge)). Before you rebuild a kit, copy `/meshsat/data`
 somewhere safe with the Bridge stopped, and copy it back afterwards.
 
-## Going back to an earlier version
+## Going back to an earlier Bridge version
 
 There is no downgrade command, and the database is the reason: an update may add to the
 database's structure, and an earlier Bridge does not undo that. It does not check for it either,
