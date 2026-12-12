@@ -16,6 +16,8 @@ minimum needed to run MeshSat.
 | iPhone | iOS 17+ and a Bluetooth node; a source build while the App Store submission waits for review | [iOS status and tested hardware](/ios/) |
 | Linux phone | Mobian / Debian 13, tested on one PinePhone Pro, with a Bluetooth node or the experimental back cover | [Linux setup and limits](/linux/) |
 
+The Bridge is software, not a device you buy: there is no Bridge model to choose. It runs on
+the Linux host you pick, and the radios plug into that host.
 The Bridge needs at least 2 GB RAM and 4 GB disk under the documented installation path.
 A Hub account is not needed for local mesh messaging. Use matching region and channel settings
 on the test radios. See [radios and range](/guide/radios-and-range) for the limits of range estimates.
