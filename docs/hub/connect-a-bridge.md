@@ -90,6 +90,22 @@ While it is connected, a bridge sends the Hub a health report every 30 seconds
 It holds no message text and no position. On the bridge itself, `GET /health` says whether the service and its database are up, and
 `GET /api/devices/health` and `GET /api/interfaces/health` give the state of each radio.
 
+When it connects, a bridge also announces itself. The announcement holds:
+
+- its id, its version, its mode, the name of the machine it runs on and how long it has been up;
+- for each interface: its name, type and status, and for a satellite modem its IMEI and whether
+  what it sends leaves encrypted;
+- what it can carry, its Reticulum identity, the callsign it uses for TAK, and which version of
+  the Hub's directory it holds.
+
+For each radio or modem it sees, it sends that device's type, name, hardware, firmware and IMEI,
+and the last position it reported where there is one.
+
+A bridge's settings stay on the bridge. Neither the announcement nor the health report holds a
+serial port, a device path or any other setting, and the Hub has no command that reads them. The
+messages are defined in
+[`internal/hubreporter/protocol.go`](https://github.com/meshsat/meshsat/blob/main/internal/hubreporter/protocol.go).
+
 ## When the internet is not there
 
 A bridge that cannot reach the Hub over the network can fall back to a satellite or SMS bearer
