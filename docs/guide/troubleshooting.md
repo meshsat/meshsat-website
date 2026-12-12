@@ -17,11 +17,16 @@ lsusb
 
 If the device is missing from `lsusb`, the problem is below MeshSat: cable, port or power. USB cables
 are the usual culprit, and a surprising number of them are charge-only with no data lines. Try a
-different cable before anything else.
+different cable before anything else. To tell which line is the radio, unplug it, run `lsusb`,
+plug it in and run `lsusb` again: the line that appears is the radio. A radio shows with its USB
+serial chip (CP210x, CH340, FTDI) or under its own name; a Wi-Fi adapter (a kit's MediaTek
+MT7612U, for one) is a network interface and never gives a `tty`.
 
-If the device appears in `lsusb` but not as a `tty`, the kernel has no driver bound for it. On a
-minimal host install the CH340, CP210x and FTDI modules may not be present. Load the one your
-radio needs (`cp210x`, `ch341` or `ftdi_sio`) and look again:
+If the device appears in `lsusb` but not as a `tty`, the kernel has no driver bound for it (a line
+such as `probe of ... failed with error -22` in `sudo dmesg` is the kernel's driver turning it
+down; the Bridge runs in Docker and loads no kernel driver, so updating or rolling back the Bridge
+does not change it). On a minimal host install the CH340, CP210x and FTDI modules may not be
+present. Load the one your radio needs (`cp210x`, `ch341` or `ftdi_sio`) and look again:
 
 ```bash
 sudo modprobe cp210x
