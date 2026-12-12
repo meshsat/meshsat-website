@@ -44,10 +44,13 @@ notification, or the MQTT fan-out. Every rule that matches fires; switch one off
 rather than deleting it, and use **Test a route** to see which rules a sample message would fire
 without sending anything.
 
-Two things worth knowing before you add a rule:
+Three things worth knowing before you add a rule:
 
 - A wildcard source matches everything, including test messages. A rule that relays to SMS will
   text a real phone the first time you try anything.
 - Delivery happens once per route per message even though the Hub runs more than one replica.
+- A message that arrives twice usually matched two rules. **Test a route** with a message like it
+  shows which rules fire; switch one off with its toggle or give it a narrower source. The Hub has
+  no object groups: those are the Bridge's way to make rules exclusive.
 
 ![Routing: what is switched on, satellite to a kit by satellite, APRS, MQTT, notifications, TAK and webhooks, and SMS to SMS, with the rules below it, their conditions blurred](/images/hub/routing-2026-09-21.webp)
