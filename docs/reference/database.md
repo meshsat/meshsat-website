@@ -50,12 +50,19 @@ entry instead.
 
 ### Retention
 
-A worker runs daily and deletes rows older than `MESHSAT_RETENTION_DAYS`, 30 by default, from
-`messages`, `telemetry` and `positions`, plus dead letters that have been sent or have expired.
-Set it to `0` to keep everything, and then watch the disk.
+A worker runs at start and then daily. Every table that can hold personal data has a rule, and
+most rules delete rows older than `MESHSAT_RETENTION_DAYS`, 30 by default:
 
-Nothing else is pruned. Audit entries, configuration, contacts and keys are kept until you remove
-them.
+- `messages`, `telemetry` and `positions` are deleted after it;
+- dead letters are deleted once it has passed since they last changed, whatever their state;
+- a delivery in `message_deliveries` that ended longer ago keeps its time, channel and status and
+  loses its payload, text, destination and error;
+- the audit log is kept for its hash chain, and its personal fields are redacted after it.
+
+The full list is the Bridge's
+[privacy baseline](https://github.com/meshsat/meshsat/blob/main/docs/privacy-baseline.md). Set it to
+`0` to keep everything, and then watch the disk. Configuration, contacts and keys are kept until
+you remove them.
 
 ### Backing it up
 

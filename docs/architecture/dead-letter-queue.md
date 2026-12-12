@@ -5,7 +5,7 @@ description: "How Bridge retains failed deliveries, schedules retries and lets o
 # Dead letter queue
 
 A message that cannot be delivered is not dropped. It goes into the dead letter queue, is retried
-on a schedule, and stays visible until it either succeeds or is given up on deliberately.
+on a schedule, and stays visible until it succeeds, is discarded, or the retention period passes.
 
 ## Why it exists
 
@@ -34,5 +34,7 @@ first and `next_retry` second, which is what the index on `(priority, next_retry
 ## Giving up
 
 After `max_retries` an entry stops being retried and stays in the queue with its last error, so
-somebody can see what happened. It is not deleted automatically: a message that failed is
-evidence, and on this product it may be evidence about somebody's safety.
+somebody can see what happened: a message that failed is evidence, and on this product it may be
+evidence about somebody's safety. It is deleted once the retention period has passed since it last
+changed (`MESHSAT_RETENTION_DAYS`, 30 days by default, see [Database](/reference/database#retention)),
+whatever its state, or earlier when an operator discards it.
