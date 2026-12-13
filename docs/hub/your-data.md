@@ -17,7 +17,8 @@ backups are encrypted on those servers before they leave them, stored with Hetzn
 who cannot read them, and kept for 14 days. Connections to the Hub and its sign-in pass through
 edge servers we rent from Gigahost in Norway and iFog in Switzerland, which decrypt a connection
 and encrypt it again on its way to the Hub and store nothing. A kit's own link to the Hub passes
-whichever edge it reaches still encrypted and is only opened in Norway. The Hub's website and
+whichever edge it reaches still encrypted, the one in the United States included, and is only
+opened in Norway. The Hub's website and
 sign-in are not served from the United States. We use no hyperscale cloud provider for the Hub.
 The [privacy policy](https://meshsat.net/privacy) is the binding text, with who else processes what.
 
