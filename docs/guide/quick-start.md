@@ -86,7 +86,7 @@ curl -fsS 'http://localhost:6050/api/messages?limit=10' | jq .
 ## If the test fails
 
 - **Installer exits:** read its last error. It retains the configuration and data; correct the problem before retrying.
-- **Dashboard does not open:** run `cd /meshsat && sudo docker compose ps` and `sudo docker compose logs --tail=80`. Check the host's IP address and configured port.
+- **Dashboard does not open:** run `cd /meshsat && sudo docker compose ps` and `sudo docker compose logs --tail=80`. If `ps` lists no container, the Bridge is not running: start it with `sudo docker compose up -d`, and read any error that command prints. Otherwise check the host's IP address and configured port.
 - **Radio stays disconnected:** check that the USB cable carries data and that another program is not using the serial device.
 - **Send succeeds but nothing arrives:** check both radios' region, channel and channel key. Confirm reception on the second radio before adding routing rules.
 
