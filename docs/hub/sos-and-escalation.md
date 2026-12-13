@@ -15,6 +15,11 @@ has lapsed, not on being over your device limit, not on anything to do with bill
 ceiling is checked when you register a device and nowhere else; it is not on the path a message
 travels. That is enforced by tests that fail the build if anyone moves it.
 
+**One SOS can arrive as more than one alarm.** A phone's SOS frame by satellite and its copy over
+the internet are one alarm. The copy a MeshSat kit relays from the mesh arrives as a mesh message
+with the word SOS in it, and the Hub raises it as a separate alarm under the node that sent it, one
+for each kit that heard it. Each alarm runs the chain until someone acknowledges it.
+
 ## What does not happen by itself
 
 **Nobody is told unless you have said who to tell.** The Hub will not guess a phone number. If no

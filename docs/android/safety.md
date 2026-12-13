@@ -15,11 +15,16 @@ Hold the SOS button on Home for 3 seconds. A short press sends nothing. The SOS 
 route the phone has, and each route is retried until it is sent:
 
 - **By satellite**, as the same SOS frame a MeshSat kit sends. The Hub raises it as an alarm.
-- **Over the mesh**, as a broadcast. Any MeshSat kit in range relays it to the Hub.
+- **Over the mesh**, as a broadcast. Any MeshSat kit in range relays it to the Hub as a mesh
+  message, and the Hub raises a separate alarm for it, under the sending node rather than the
+  phone: one for each kit that relays it.
 - **By SMS** from the phone's own SIM to each emergency contact, with your position and a map link.
   Not in the Google Play edition, which has no SMS.
 - **To the Hub over the internet**, as soon as it is connected. The Hub files it under the same
-  alarm as the satellite frame, so one SOS pages once.
+  alarm as the satellite frame.
+
+One SOS can therefore raise more than one alarm at the Hub, and each runs your escalation chain
+until someone acknowledges it ([SOS and escalation](/hub/sos-and-escalation)).
 
 While it is on, a banner shows on every screen, and **See where it went** lists each route:
 waiting, sent, or why it has not gone yet. It stays on until you cancel it, in the app or from
