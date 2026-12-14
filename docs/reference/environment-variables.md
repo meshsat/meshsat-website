@@ -28,7 +28,9 @@ See the [Configuration guide](/guide/configuration) for the settings most people
 ## Serial ports
 
 `auto` scans USB by VID:PID table and protocol probe. Pin a port explicitly when two devices share a
-VID:PID, which happens with some ZigBee and Meshtastic boards.
+VID:PID, which happens with some ZigBee and Meshtastic boards. A pinned port is a device path:
+`/dev/ttyACM0`, or the device's name under `/dev/serial/by-id/`, which stays the same when the
+device is plugged into another USB port.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
