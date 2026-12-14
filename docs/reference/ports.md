@@ -23,14 +23,14 @@ for optional features.
 
 ### Outbound
 
-| Destination | Port | For |
-|---|---|---|
-| `mqtt-hub.meshsat.net` | 443 | Hub connection, MQTT over WebSocket with a client certificate |
-| `reticulum.meshsat.net` | 443 | Hub Reticulum node, TLS with a client certificate |
-| `euro.aprs2.net` or your chosen server | 14580 | APRS-IS |
-| your TAK server | 8087 | CoT |
-| `celestrak.org` | 443 | orbital elements for pass prediction |
-| provider APIs | 443 | Cloudloop, Rock7, Twilio, Globalstar |
+| Destination | Port | Protocol | For |
+|---|---|---|---|
+| `mqtt-hub.meshsat.net` | 443 | TCP | Hub connection, MQTT over WebSocket with a client certificate |
+| `reticulum.meshsat.net` | 443 | TCP | Hub Reticulum node, TLS with a client certificate |
+| `euro.aprs2.net` or your chosen server | 14580 | TCP | APRS-IS |
+| your TAK server | 8087 | TCP | CoT, plain or over TLS |
+| `celestrak.org` | 443 | TCP | orbital elements for pass prediction |
+| provider APIs | 443 | TCP | Cloudloop, Rock7, Twilio, Globalstar |
 
 ### Local only
 
@@ -76,7 +76,7 @@ provisioning bundle, see [connect a bridge](/hub/connect-a-bridge).
 - **Inbound nothing**, unless you deliberately enable the Reticulum TCP listener or want the web UI
   reachable from beyond the machine it runs on.
 - **Multicast on the local segment** if you want TAK situational awareness to reach ATAK clients.
-- APRS-IS is outbound on 14580 and refuses to work through most captive portals.
+- APRS-IS is outbound TCP on 14580 and refuses to work through most captive portals.
 
 ## Related
 
